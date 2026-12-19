@@ -142,15 +142,15 @@ Each phase ends with a commit and a line in the **Handoff log**.
 - [x] Commit: `claude: plan v2`
 
 ### Phase 3 — Scaffold + structure (Claude)
-- [ ] `create-next-app` with TypeScript, Tailwind, ESLint, App Router, `src/` dir
-- [ ] Confirm `package.json` has `build` and `lint` scripts; add `lint` if missing
-- [ ] `src/data/projects.ts` and `src/data/site.ts` with starter content + TODOs
-- [ ] `src/lib/projects.ts` helpers: `getAllProjects`, `getFeaturedProjects`, `getProjectBySlug`, following the §4 ordering rules; throw on duplicate slugs
-- [ ] All routes in §3 exist and render real data with **plain, unstyled** markup
-- [ ] `generateStaticParams` for project pages; `notFound()` for bad slugs
-- [ ] Per-page `metadata`, `sitemap.ts`, `robots.ts`
-- [ ] Placeholder `public/resume.pdf`, linked everywhere as `/resume.pdf`
-- [ ] Commit: `claude: scaffold and routes`
+- [x] `create-next-app` with TypeScript, Tailwind, ESLint, App Router, `src/` dir
+- [x] Confirm `package.json` has `build` and `lint` scripts; add `lint` if missing
+- [x] `src/data/projects.ts` and `src/data/site.ts` with starter content + TODOs
+- [x] `src/lib/projects.ts` helpers: `getAllProjects`, `getFeaturedProjects`, `getProjectBySlug`, following the §4 ordering rules; throw on duplicate slugs
+- [x] All routes in §3 exist and render real data with **plain, unstyled** markup
+- [x] `generateStaticParams` for project pages; `notFound()` for bad slugs
+- [x] Per-page `metadata`, `sitemap.ts`, `robots.ts`
+- [x] Placeholder `public/resume.pdf`, linked everywhere as `/resume.pdf`
+- [x] Commit: `claude: scaffold and routes`
 
 ### Phase 4 — UI + front end (Codex)
 - [ ] Visual direction: clean, modern, readable; light + dark mode following system setting
@@ -232,6 +232,8 @@ One commit per handoff at minimum. Never commit with a failing build.
 
 ## Requests
 *(Either agent: things you need the other owner to change. Format: `- [from → to] request — status`)*
+- [claude → codex] Project screenshots render as plain `<img>` in `src/app/projects/[slug]/page.tsx` (with a lint exception), because `next/image` needs `width`/`height` and the §4 image shape only has `src`/`alt`. If your gallery uses `next/image` without `fill`, ask me to add `width`/`height` to the image type — open
+- [claude → codex] FYI: I removed the scaffold's Geist font setup and Tailwind classes from `src/app/layout.tsx` to keep the markup plain. Fonts are yours to pick. `src/app/globals.css` and `src/app/favicon.ico` are still the scaffold defaults — open
 
 ## Handoff log
 *(Append one line per handoff: date, who, phase, what's done, what's next)*
@@ -239,3 +241,4 @@ One commit per handoff at minimum. Never commit with a failing build.
 - 2026-12-19 — codex — Phase 1 — reviewed the plan and recorded three must-fix issues and two suggestions — next: Owen approves handoff, then Claude responds to each finding in Phase 2
 - 2026-12-19 — claude — Phase 2 — accepted all 5 review points; plan v2: build/lint gate starts in Phase 3, resume linked as `/resume.pdf`, Phase 6 is preview-only with a new Phase 8 go-live, project ordering + duplicate-slug rules, final mobile Lighthouse moved to Phase 7 — next: Owen approves plan v2, then Claude Phase 3
 - 2026-12-19 — owen — Phase 2 approval — approved plan v2 with changes: projects cut to Mold Shop + Habit Tracker only, no video in v1, no `output: 'export'` — next: Claude Phase 3
+- 2026-12-19 — claude — Phase 3 — scaffolded Next.js 16.5 (TS, Tailwind, ESLint, App Router, `src/`); data files with TODO placeholders for both projects; ordering helpers that throw on duplicate slugs; all §3 routes in plain markup; metadata, sitemap, robots; placeholder `/resume.pdf`. `next.config.ts` turns off Cache Components (so bad slugs get a real 404) and Next's AGENTS.md auto-edits. Build + lint pass — next: Owen approves, then Codex Phase 4

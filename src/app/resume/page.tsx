@@ -1,0 +1,42 @@
+// Resume page: "/resume"
+//
+// The PDF file lives at public/resume.pdf. Next.js serves the public/ folder
+// at the site root, so its URL is /resume.pdf (NOT /public/resume.pdf).
+
+import type { Metadata } from "next";
+import { site } from "@/data/site";
+
+const RESUME_URL = "/resume.pdf";
+
+export const metadata: Metadata = {
+  title: "Resume",
+  description: `Resume of ${site.name}.`,
+};
+
+export default function ResumePage() {
+  return (
+    <>
+      <h1>Resume</h1>
+      <ul>
+        <li>
+          <a href={RESUME_URL}>View PDF</a>
+        </li>
+        <li>
+          {/* `download` asks the browser to save the file instead of opening it. */}
+          <a href={RESUME_URL} download>
+            Download PDF
+          </a>
+        </li>
+      </ul>
+
+      {/* Inline PDF viewer. The link inside is shown if the browser can't
+          display PDFs (common on phones). */}
+      <object data={RESUME_URL} type="application/pdf" aria-label="Resume PDF">
+        <p>
+          Your browser can&apos;t show the PDF here.{" "}
+          <a href={RESUME_URL}>Open the resume PDF</a>.
+        </p>
+      </object>
+    </>
+  );
+}
