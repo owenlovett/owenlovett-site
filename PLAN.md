@@ -10,7 +10,7 @@ This file is the single source of truth for both AI agents. **Claude** (planner 
 
 **Goals**
 - Clean, fast, professional site at `owenlovett.com`
-- Projects are the centerpiece: each has a write-up (problem → stack → what I built → what I learned) plus screenshots/video
+- Projects are the centerpiece: each has a write-up (problem → stack → what I built → what I learned) plus screenshots
 - Resume viewable on-site and downloadable as PDF
 - Easy for Owen to add a new project later by editing one data file
 - Looks good on phones (recruiters often open links on mobile)
@@ -27,7 +27,7 @@ This file is the single source of truth for both AI agents. **Claude** (planner 
 
 | Piece | Choice | Why |
 |---|---|---|
-| Framework | Next.js (App Router), static export where possible | React experience for resume; industry-standard |
+| Framework | Next.js (App Router), normal Vercel deployment — **do not** set `output: 'export'` | React experience for resume; industry-standard. Pages are still pre-rendered as static HTML; skipping `output: 'export'` keeps `next/image` optimization working |
 | Language | TypeScript | Type safety feels familiar coming from Java |
 | Styling | Tailwind CSS | Fast for Codex to iterate on visuals |
 | Hosting | Vercel (free Hobby tier) | Auto-deploys on every push to `main` |
@@ -74,8 +74,7 @@ export interface Project {
   links: {
     repo?: string;
     demo?: string;
-    video?: string;        // screen recording for apps no longer deployed
-  };
+  };                       // no video field in v1; may be added later
   images: { src: string; alt: string }[];  // files in /public/projects/<slug>/
 }
 ```
@@ -91,10 +90,12 @@ Site-wide info (name, email, socials, intro line) lives in `src/data/site.ts`.
 
 ### Starter projects (Owen to confirm/fill in — marked TODO in data file)
 
-1. **Video Game Collection Tracker** — full-stack web app. Stack: React, Tailwind, Node/Express, PostgreSQL, RAWG.io API. *TODO: status, repo link, screenshots.*
-2. **Mold Shop Inventory App** — inventory app built for a local mold shop; deployed on Railway, the deployment has since lapsed. Show via screenshots + short screen recording. *TODO: stack, screenshots/video.*
-3. **Discord Movie Night Bot** — Python bot. Stack: discord.py, aiohttp, OMDb API, cogs architecture. *TODO: repo link, demo GIF.*
-4. **Aquarium Tank Manager** (in progress) — mobile app: tells you when a tank has finished cycling, plus a water-change/maintenance tracker. Added once work starts.
+Only these two in v1. Do not add any other projects to `projects.ts` until Owen says so.
+
+1. **Mold Shop Inventory App** — inventory app built for a local mold shop; deployed on Railway, the deployment has since lapsed, so no demo link. Shown with screenshots (use sample data, not the shop's real inventory). *TODO: stack, repo link, screenshots.*
+2. **Habit Tracker** — *TODO: Owen to supply tagline, stack, status, what he built, repo/demo links, screenshots.* Do not invent details; leave clear TODO placeholders.
+
+Both are `featured: true`, so Home shows both.
 
 ---
 
@@ -137,8 +138,8 @@ Each phase ends with a commit and a line in the **Handoff log**.
 
 ### Phase 2 — Plan revision (Claude)
 - [x] Respond to each review point (accept / reject with reason) and update the plan
-- [ ] Owen approves
-- [ ] Commit: `claude: plan v2`
+- [x] Owen approves (with changes, see Handoff log)
+- [x] Commit: `claude: plan v2`
 
 ### Phase 3 — Scaffold + structure (Claude)
 - [ ] `create-next-app` with TypeScript, Tailwind, ESLint, App Router, `src/` dir
@@ -178,7 +179,7 @@ The custom domain is **not** attached in this phase, so placeholder content neve
 ### Phase 7 — Real content (Owen, with either agent helping)
 - [ ] Replace all TODOs in `src/data/` with real text, links, screenshots
 - [ ] Real `public/resume.pdf`
-- [ ] Owen verifies on the preview: real PDF, every project link, screenshots/video, all copy
+- [ ] Owen verifies on the preview: real PDF, every project link, screenshots, all copy
 - [ ] Mobile Lighthouse on the final preview: Home + the project page with the largest gallery. Home must meet the §7 targets; record both in the Handoff log
 - [ ] Final read-through on a phone
 
@@ -237,3 +238,4 @@ One commit per handoff at minimum. Never commit with a failing build.
 - 2026-12-19 — claude — Phase 0 prep — wrote PLAN.md, CLAUDE.md, AGENTS.md — next: Owen sets up repo, then Codex Phase 1
 - 2026-12-19 — codex — Phase 1 — reviewed the plan and recorded three must-fix issues and two suggestions — next: Owen approves handoff, then Claude responds to each finding in Phase 2
 - 2026-12-19 — claude — Phase 2 — accepted all 5 review points; plan v2: build/lint gate starts in Phase 3, resume linked as `/resume.pdf`, Phase 6 is preview-only with a new Phase 8 go-live, project ordering + duplicate-slug rules, final mobile Lighthouse moved to Phase 7 — next: Owen approves plan v2, then Claude Phase 3
+- 2026-12-19 — owen — Phase 2 approval — approved plan v2 with changes: projects cut to Mold Shop + Habit Tracker only, no video in v1, no `output: 'export'` — next: Claude Phase 3
