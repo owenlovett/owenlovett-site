@@ -6,7 +6,24 @@ import Link from "next/link";
 import { site } from "@/data/site";
 import { Navigation } from "@/components/Navigation";
 import { Contacts } from "@/components/Projects";
+import localFont from "next/font/local";
 import "./globals.css";
+
+const mono = localFont({
+  src: "./fonts/JetBrainsMono.ttf",
+  weight: "100 800",
+  variable: "--jetbrains",
+});
+
+// Run before first paint. CSS follows the OS when no override is stored.
+const initTheme = `
+  try {
+    const theme = localStorage.getItem("theme");
+    if (theme === "light" || theme === "dark") {
+      document.documentElement.dataset.theme = theme;
+    }
+  } catch {}
+`;
 
 // Default metadata for every page. Pages can override `title` and
 // `description`; the template turns "Projects" into "Projects | Owen Lovett".
@@ -30,13 +47,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   const year = new Date().getFullYear();
 
   return (
-    <html lang="en">
+    <html lang="en" className={mono.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: initTheme }} />
+      </head>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <header>
           <div className="wrap row">
             <Link href="/" className="brand">
-              <span aria-hidden="true">OL</span>{site.name}
+              <span>~/</span>owen-lovett
             </Link>
             <Navigation />
           </div>

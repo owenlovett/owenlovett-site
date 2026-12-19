@@ -8,14 +8,14 @@ export const site = {
   name: "Owen Lovett",
   // Production URL. Used for absolute links in metadata, sitemap and robots.
   url: "https://owenlovett.com",
-  intro: "TODO: one-line intro (who I am, what I do).",
+  intro: "Software Developer",
   // Used as the default meta description for search engines and link previews.
   description: "TODO: one-sentence site description for search results.",
 
   links: {
-    email: "", // TODO: contact email (rendered as a mailto: link)
-    github: "", // TODO: GitHub profile URL
-    linkedin: "", // TODO: LinkedIn profile URL
+    email: "olovett214@gmail.com",
+    github: "https://github.com/owenlovett",
+    linkedin: "https://www.linkedin.com/in/owen-lovett-30a53b1a9/",
   },
 
   about: {

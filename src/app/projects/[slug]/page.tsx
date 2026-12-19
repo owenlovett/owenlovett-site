@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ready, Status } from "@/components/Projects";
+import { ready, Tags } from "@/components/Projects";
 // One project's write-up: "/projects/<slug>"
 //
 // The [slug] folder name makes this a dynamic route: Next.js passes the slug
@@ -51,7 +51,7 @@ export default async function ProjectPage({
     <article className="reading">
       <Link href="/projects">← All projects</Link>
       <h1>{project.title}</h1>
-      <Status project={project} />
+      {project.year > 0 && <time>{project.year}</time>}
       {ready(project.tagline) && <p className="lead">{project.tagline}</p>}
       {(ready(repo) || ready(demo)) && (
         <div className="actions">
@@ -68,9 +68,7 @@ export default async function ProjectPage({
       {stack.length > 0 && (
         <section>
           <h2>Stack</h2>
-          <ul className="tags">
-            {stack.map(item => <li key={item}>{item}</li>)}
-          </ul>
+          <Tags stack={stack} />
         </section>
       )}
       {built.length > 0 && (

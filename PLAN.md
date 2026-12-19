@@ -153,10 +153,10 @@ Each phase ends with a commit and a line in the **Handoff log**.
 - [x] Commit: `claude: scaffold and routes`
 
 ### Phase 4 — UI + front end (Codex)
-- [x] Visual direction: clean, modern, readable; light + dark mode following system setting
+- [x] Terminal-inspired design with system theme and a saved light/dark override
 - [x] Header/nav (mobile menu), footer
 - [x] Home hero, featured project cards
-- [x] Projects grid with status badges
+- [x] Projects grid with optional screenshots and stack tags, no visible statuses
 - [x] Project detail layout: image gallery, stack tags, link buttons
 - [x] About and Resume page layouts
 - [x] 404 page
@@ -243,3 +243,4 @@ One commit per handoff at minimum. Never commit with a failing build.
 - 2026-12-19 — owen — Phase 2 approval — approved plan v2 with changes: projects cut to Mold Shop + Habit Tracker only, no video in v1, no `output: 'export'` — next: Claude Phase 3
 - 2026-12-19 — claude — Phase 3 — scaffolded Next.js 16.5 (TS, Tailwind, ESLint, App Router, `src/`); data files with TODO placeholders for both projects; ordering helpers that throw on duplicate slugs; all §3 routes in plain markup; metadata, sitemap, robots; placeholder `/resume.pdf`. `next.config.ts` turns off Cache Components (so bad slugs get a real 404) and Next's AGENTS.md auto-edits. Build + lint pass — next: Owen approves, then Codex Phase 4
 - 2026-12-19 — codex — Phase 4 — styled all routes, added responsive navigation, original artwork and empty states, verified keyboard controls and both themes at 375/768/1280px, build and lint passed — next: Owen approves, then Codex Phase 5
+- 2026-12-19 — codex — Phase 4 revision — completed coder-style redesign, removed visible statuses while retaining project data, updated intro and contact links in src/data/site.ts with Owen’s one-time approval, verified both themes at all three widths, keyboard controls, reduced motion, build and lint — next: Owen reviews before Phase 5

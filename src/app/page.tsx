@@ -1,5 +1,4 @@
-import { Assembly } from "@/components/Artwork";
-import { Contacts, Grid, ready } from "@/components/Projects";
+import { Contacts, Grid } from "@/components/Projects";
 // Home page: "/"
 
 import Link from "next/link";
@@ -13,21 +12,21 @@ export default function HomePage() {
     <>
       <section className="hero">
         <div>
-          <h1>{site.name}<span>.</span></h1>
-          <p>{ready(site.intro) ? site.intro : site.about.education}</p>
+          <span className="prompt">$ whoami</span>
+          <h1>{site.name}</h1>
+          <p>{site.intro}</p>
           <div className="actions">
             <Link className="button" href="/resume">View resume <span aria-hidden="true">→</span></Link>
             <Link href="/about">About me</Link>
-            <Contacts />
           </div>
+          <Contacts />
         </div>
-        <Assembly />
       </section>
       {featured.length > 0 && (
         <section aria-labelledby="featured-heading">
           <div className="row featured">
-            <h2 id="featured-heading">Featured projects</h2>
-            <Link href="/projects">All projects <span aria-hidden="true">→</span></Link>
+            <h2 id="featured-heading">featured projects</h2>
+            <Link href="/projects">all projects <span aria-hidden="true">→</span></Link>
           </div>
           <Grid projects={featured} heading="h3" />
         </section>

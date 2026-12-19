@@ -22,7 +22,7 @@ export default function AboutPage() {
 
   return (
     <article className="reading">
-      <h1>About me</h1>
+      <h1>about</h1>
       {sections.map(([title, copy]) => ready(copy) && (
         <section key={title}><h2>{title}</h2><p>{copy}</p></section>
       ))}
