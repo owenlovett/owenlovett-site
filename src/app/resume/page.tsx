@@ -17,13 +17,13 @@ export default function ResumePage() {
   return (
     <>
       <h1>Resume</h1>
-      <ul>
+      <ul className="actions">
         <li>
           <a href={RESUME_URL}>View PDF</a>
         </li>
         <li>
           {/* `download` asks the browser to save the file instead of opening it. */}
-          <a href={RESUME_URL} download>
+          <a className="button" href={RESUME_URL} download>
             Download PDF
           </a>
         </li>

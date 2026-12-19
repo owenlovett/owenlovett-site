@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { ready, Status } from "@/components/Projects";
 // One project's write-up: "/projects/<slug>"
 //
 // The [slug] folder name makes this a dynamic route: Next.js passes the slug
@@ -42,85 +44,58 @@ export default async function ProjectPage({
 
   const { repo, demo } = project.links;
 
+  const stack = project.stack.filter(ready);
+  const built = project.built.filter(ready);
+
   return (
-    <article>
+    <article className="reading">
+      <Link href="/projects">← All projects</Link>
       <h1>{project.title}</h1>
-      <p>{project.tagline}</p>
-      <p>
-        Status: {project.status} · {project.year}
-      </p>
-
-      <section aria-labelledby="problem-heading">
-        <h2 id="problem-heading">Problem</h2>
-        <p>{project.problem}</p>
-      </section>
-
-      {project.stack.length > 0 && (
-        <section aria-labelledby="stack-heading">
-          <h2 id="stack-heading">Stack</h2>
-          <ul>
-            {project.stack.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
+      <Status project={project} />
+      {ready(project.tagline) && <p className="lead">{project.tagline}</p>}
+      {(ready(repo) || ready(demo)) && (
+        <div className="actions">
+          {ready(repo) && <a className="button" href={repo}>Source code ↗</a>}
+          {ready(demo) && <a href={demo}>Live demo ↗</a>}
+        </div>
+      )}
+      {!ready(project.problem) && !built.length && !ready(project.learned) && (
+        <p className="notice">Project write-up coming soon.</p>
+      )}
+      {ready(project.problem) && (
+        <section><h2>Problem</h2><p>{project.problem}</p></section>
+      )}
+      {stack.length > 0 && (
+        <section>
+          <h2>Stack</h2>
+          <ul className="tags">
+            {stack.map(item => <li key={item}>{item}</li>)}
           </ul>
         </section>
       )}
-
-      {project.built.length > 0 && (
-        <section aria-labelledby="built-heading">
-          <h2 id="built-heading">What I built</h2>
-          <ul>
-            {project.built.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
+      {built.length > 0 && (
+        <section>
+          <h2>What I built</h2>
+          <ul className="list-disc pl-5 space-y-2">
+            {built.map(item => <li key={item}>{item}</li>)}
           </ul>
         </section>
       )}
-
-      {project.learned && (
-        <section aria-labelledby="learned-heading">
-          <h2 id="learned-heading">What I learned</h2>
-          <p>{project.learned}</p>
-        </section>
+      {ready(project.learned) && (
+        <section><h2>What I learned</h2><p>{project.learned}</p></section>
       )}
-
       {project.images.length > 0 && (
-        <section aria-labelledby="images-heading">
-          <h2 id="images-heading">Screenshots</h2>
-          <ul>
-            {project.images.map((image) => (
-              <li key={image.src}>
-                {/* Plain <img> for now: next/image needs width/height, which
-                    the data shape doesn't have yet. See Requests in PLAN.md. */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={image.src} alt={image.alt} />
-              </li>
-            ))}
-          </ul>
+        <section>
+          <h2>Screenshots</h2>
+          {project.images.map(image => (
+            <a className="shot" key={image.src} href={image.src}>
+              <Image fill className="object-contain" src={image.src} alt={image.alt}
+                sizes="(max-width: 768px) 90vw, 744px" />
+              <span className="sr-only">Open full image</span>
+            </a>
+          ))}
         </section>
       )}
-
-      {(repo || demo) && (
-        <section aria-labelledby="links-heading">
-          <h2 id="links-heading">Links</h2>
-          <ul>
-            {repo && (
-              <li>
-                <a href={repo}>Source code</a>
-              </li>
-            )}
-            {demo && (
-              <li>
-                <a href={demo}>Live demo</a>
-              </li>
-            )}
-          </ul>
-        </section>
-      )}
-
-      <p>
-        <Link href="/projects">Back to all projects</Link>
-      </p>
     </article>
   );
 }

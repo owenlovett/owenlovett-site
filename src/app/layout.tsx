@@ -1,11 +1,11 @@
 // Root layout: wraps every page. In the App Router, this file renders the
 // <html> and <body> tags plus anything shared by all pages (header, footer).
-//
-// Markup is intentionally plain; Codex styles it in Phase 4.
 
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/data/site";
+import { Navigation } from "@/components/Navigation";
+import { Contacts } from "@/components/Projects";
 import "./globals.css";
 
 // Default metadata for every page. Pages can override `title` and
@@ -32,48 +32,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
       <body>
+        <a className="skip" href="#main">Skip to content</a>
         <header>
-          <nav aria-label="Main">
-            <ul>
-              <li>
-                <Link href="/">Home</Link>
-              </li>
-              <li>
-                <Link href="/projects">Projects</Link>
-              </li>
-              <li>
-                <Link href="/about">About</Link>
-              </li>
-              <li>
-                <Link href="/resume">Resume</Link>
-              </li>
-            </ul>
-          </nav>
+          <div className="wrap row">
+            <Link href="/" className="brand">
+              <span aria-hidden="true">OL</span>{site.name}
+            </Link>
+            <Navigation />
+          </div>
         </header>
-
-        <main>{children}</main>
-
+        <main className="wrap" id="main" tabIndex={-1}>{children}</main>
         <footer>
-          <ul>
-            {site.links.github && (
-              <li>
-                <a href={site.links.github}>GitHub</a>
-              </li>
-            )}
-            {site.links.linkedin && (
-              <li>
-                <a href={site.links.linkedin}>LinkedIn</a>
-              </li>
-            )}
-            {site.links.email && (
-              <li>
-                <a href={`mailto:${site.links.email}`}>Email</a>
-              </li>
-            )}
-          </ul>
-          <p>
-            © {year} {site.name}
-          </p>
+          <div className="wrap row">
+            <p>© {year} {site.name}</p>
+            <Contacts />
+          </div>
         </footer>
       </body>
     </html>

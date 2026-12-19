@@ -1,3 +1,5 @@
+import { Assembly } from "@/components/Artwork";
+import { Contacts, Grid, ready } from "@/components/Projects";
 // Home page: "/"
 
 import Link from "next/link";
@@ -9,52 +11,25 @@ export default function HomePage() {
 
   return (
     <>
-      <section>
-        <h1>{site.name}</h1>
-        <p>{site.intro}</p>
-        <ul>
-          <li>
-            <Link href="/resume">Resume</Link>
-          </li>
-          {site.links.github && (
-            <li>
-              <a href={site.links.github}>GitHub</a>
-            </li>
-          )}
-          {site.links.linkedin && (
-            <li>
-              <a href={site.links.linkedin}>LinkedIn</a>
-            </li>
-          )}
-          {site.links.email && (
-            <li>
-              <a href={`mailto:${site.links.email}`}>Email</a>
-            </li>
-          )}
-        </ul>
+      <section className="hero">
+        <div>
+          <h1>{site.name}<span>.</span></h1>
+          <p>{ready(site.intro) ? site.intro : site.about.education}</p>
+          <div className="actions">
+            <Link className="button" href="/resume">View resume <span aria-hidden="true">→</span></Link>
+            <Link href="/about">About me</Link>
+            <Contacts />
+          </div>
+        </div>
+        <Assembly />
       </section>
-
-      {/* Hidden entirely when no project is featured (PLAN.md §4). */}
       {featured.length > 0 && (
         <section aria-labelledby="featured-heading">
-          <h2 id="featured-heading">Featured projects</h2>
-          <ul>
-            {featured.map((project) => (
-              <li key={project.slug}>
-                <article>
-                  <h3>
-                    <Link href={`/projects/${project.slug}`}>
-                      {project.title}
-                    </Link>
-                  </h3>
-                  <p>{project.tagline}</p>
-                </article>
-              </li>
-            ))}
-          </ul>
-          <p>
-            <Link href="/projects">All projects</Link>
-          </p>
+          <div className="row featured">
+            <h2 id="featured-heading">Featured projects</h2>
+            <Link href="/projects">All projects <span aria-hidden="true">→</span></Link>
+          </div>
+          <Grid projects={featured} heading="h3" />
         </section>
       )}
     </>

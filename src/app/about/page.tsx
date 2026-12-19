@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ready } from "@/components/Projects";
 // About page: "/about"
 
 import type { Metadata } from "next";
@@ -11,29 +13,23 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   const { about } = site;
 
+  const sections = [
+    ["Education", about.education],
+    ["Work", about.work],
+    ["Interests", about.interests],
+    ["What I’m looking for", about.lookingFor],
+  ];
+
   return (
-    <>
-      <h1>About</h1>
-
-      <section aria-labelledby="education-heading">
-        <h2 id="education-heading">Education</h2>
-        <p>{about.education}</p>
-      </section>
-
-      <section aria-labelledby="work-heading">
-        <h2 id="work-heading">Work</h2>
-        <p>{about.work}</p>
-      </section>
-
-      <section aria-labelledby="interests-heading">
-        <h2 id="interests-heading">Interests</h2>
-        <p>{about.interests}</p>
-      </section>
-
-      <section aria-labelledby="looking-heading">
-        <h2 id="looking-heading">What I&apos;m looking for</h2>
-        <p>{about.lookingFor}</p>
-      </section>
-    </>
+    <article className="reading">
+      <h1>About me</h1>
+      {sections.map(([title, copy]) => ready(copy) && (
+        <section key={title}><h2>{title}</h2><p>{copy}</p></section>
+      ))}
+      <div className="actions">
+        <Link className="button" href="/resume">View resume →</Link>
+        <Link href="/projects">All projects</Link>
+      </div>
+    </article>
   );
 }

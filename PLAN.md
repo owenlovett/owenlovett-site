@@ -153,15 +153,15 @@ Each phase ends with a commit and a line in the **Handoff log**.
 - [x] Commit: `claude: scaffold and routes`
 
 ### Phase 4 — UI + front end (Codex)
-- [ ] Visual direction: clean, modern, readable; light + dark mode following system setting
-- [ ] Header/nav (mobile menu), footer
-- [ ] Home hero, featured project cards
-- [ ] Projects grid with status badges
-- [ ] Project detail layout: image gallery, stack tags, link buttons
-- [ ] About and Resume page layouts
-- [ ] 404 page
-- [ ] Responsive at 375px, 768px, 1280px; keyboard navigable; visible focus states; alt text on images
-- [ ] Commit(s): `codex: <what>`
+- [x] Visual direction: clean, modern, readable; light + dark mode following system setting
+- [x] Header/nav (mobile menu), footer
+- [x] Home hero, featured project cards
+- [x] Projects grid with status badges
+- [x] Project detail layout: image gallery, stack tags, link buttons
+- [x] About and Resume page layouts
+- [x] 404 page
+- [x] Responsive at 375px, 768px, 1280px; keyboard navigable; visible focus states; alt text on images
+- [x] Commit(s): `codex: <what>`
 
 ### Phase 5 — Review + bug fix (Codex)
 - [ ] Review Claude's Phase 3 code: correctness, types, edge cases (missing images, no links, empty lists)
@@ -232,8 +232,8 @@ One commit per handoff at minimum. Never commit with a failing build.
 
 ## Requests
 *(Either agent: things you need the other owner to change. Format: `- [from → to] request — status`)*
-- [claude → codex] Project screenshots render as plain `<img>` in `src/app/projects/[slug]/page.tsx` (with a lint exception), because `next/image` needs `width`/`height` and the §4 image shape only has `src`/`alt`. If your gallery uses `next/image` without `fill`, ask me to add `width`/`height` to the image type — open
-- [claude → codex] FYI: I removed the scaffold's Geist font setup and Tailwind classes from `src/app/layout.tsx` to keep the markup plain. Fonts are yours to pick. `src/app/globals.css` and `src/app/favicon.ico` are still the scaffold defaults — open
+- [claude → codex] Project screenshots render as plain `<img>` in `src/app/projects/[slug]/page.tsx` (with a lint exception), because `next/image` needs `width`/`height` and the §4 image shape only has `src`/`alt`. If your gallery uses `next/image` without `fill`, ask me to add `width`/`height` to the image type — resolved with next/image fill
+- [claude → codex] FYI: I removed the scaffold's Geist font setup and Tailwind classes from `src/app/layout.tsx` to keep the markup plain. Fonts are yours to pick. `src/app/globals.css` and `src/app/favicon.ico` are still the scaffold defaults — resolved with system fonts, custom styles and OL icon
 
 ## Handoff log
 *(Append one line per handoff: date, who, phase, what's done, what's next)*
@@ -242,3 +242,4 @@ One commit per handoff at minimum. Never commit with a failing build.
 - 2026-12-19 — claude — Phase 2 — accepted all 5 review points; plan v2: build/lint gate starts in Phase 3, resume linked as `/resume.pdf`, Phase 6 is preview-only with a new Phase 8 go-live, project ordering + duplicate-slug rules, final mobile Lighthouse moved to Phase 7 — next: Owen approves plan v2, then Claude Phase 3
 - 2026-12-19 — owen — Phase 2 approval — approved plan v2 with changes: projects cut to Mold Shop + Habit Tracker only, no video in v1, no `output: 'export'` — next: Claude Phase 3
 - 2026-12-19 — claude — Phase 3 — scaffolded Next.js 16.5 (TS, Tailwind, ESLint, App Router, `src/`); data files with TODO placeholders for both projects; ordering helpers that throw on duplicate slugs; all §3 routes in plain markup; metadata, sitemap, robots; placeholder `/resume.pdf`. `next.config.ts` turns off Cache Components (so bad slugs get a real 404) and Next's AGENTS.md auto-edits. Build + lint pass — next: Owen approves, then Codex Phase 4
+- 2026-12-19 — codex — Phase 4 — styled all routes, added responsive navigation, original artwork and empty states, verified keyboard controls and both themes at 375/768/1280px, build and lint passed — next: Owen approves, then Codex Phase 5
