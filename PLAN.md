@@ -189,7 +189,17 @@ One commit per handoff at minimum. Never commit with a failing build.
 ---
 
 ## Plan review
-*(Codex writes here in Phase 1)*
+
+### Must fix
+
+- **Build and lint timing (PLAN.md lines 116, 133–140).** Phases 0–2 require npm scripts before the project exists. Start both checks in Phase 3, explicitly include a lint script in the scaffold, and use a diff check for earlier documentation handoffs.
+- **Resume URL (PLAN.md lines 49, 140).** Linking to `/public/resume.pdf` would break the download. Store the file at `public/resume.pdf` and use `/resume.pdf` for both viewing and downloading. Verify both actions on the deployed preview.
+- **Launch order (PLAN.md lines 140, 160–169).** The production domain could serve a placeholder resume and unfinished project descriptions. Use a preview for Phase 6. Publish to the custom domain only after Owen verifies the real PDF, project links, screenshots and copy in Phase 7.
+
+### Nice to have
+
+- **Project selection (PLAN.md lines 45–46, 64–69).** Adding a fourth featured project leaves the home page order ambiguous. Preserve file order within each group, show up to three featured projects on Home and hide that section when none qualify. Reject duplicate slugs during the build so each card resolves to its own write-up.
+- **Performance check (PLAN.md lines 157, 166–169, 178).** Phase 5 scores may miss the impact of real screenshots and video. Repeat the mobile Lighthouse run on the final preview with the largest project gallery and Home, then check Home against the four 90-point targets.
 
 ## Requests
 *(Either agent: things you need the other owner to change. Format: `- [from → to] request — status`)*
@@ -197,3 +207,4 @@ One commit per handoff at minimum. Never commit with a failing build.
 ## Handoff log
 *(Append one line per handoff: date, who, phase, what's done, what's next)*
 - 2026-12-19 — claude — Phase 0 prep — wrote PLAN.md, CLAUDE.md, AGENTS.md — next: Owen sets up repo, then Codex Phase 1
+- 2026-12-19 — codex — Phase 1 — reviewed the plan and recorded three must-fix issues and two suggestions — next: Owen approves handoff, then Claude responds to each finding in Phase 2
