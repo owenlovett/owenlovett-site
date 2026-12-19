@@ -46,7 +46,7 @@ No other dependencies without a note in the **Requests** section below.
 | `/projects` | All projects as cards, featured first |
 | `/projects/[slug]` | One project's full write-up, images, links |
 | `/about` | Short bio: CS degree (Cal Poly Pomona, Dec 2024), AI training/review work, interests, what I'm looking for |
-| `/resume` | Embedded/summary view + "Download PDF" button (`/public/resume.pdf`) |
+| `/resume` | Embedded/summary view + "Download PDF" button. File lives at `public/resume.pdf`; link to it as `/resume.pdf` (Next.js serves `public/` at the site root) |
 | 404 | Friendly not-found page with link home |
 
 Global: header nav (Home, Projects, About, Resume), footer (GitHub, LinkedIn, email, © year).
@@ -82,6 +82,13 @@ export interface Project {
 
 Site-wide info (name, email, socials, intro line) lives in `src/data/site.ts`.
 
+### Ordering & selection rules
+
+- Order in `projects.ts` is the display order. Helpers never re-sort by year or title.
+- `/projects`: featured projects first, then the rest, each group in file order.
+- Home: the first 3 featured projects in file order (more than 3 with `featured: true` is allowed; extras just don't show on Home). If none are featured, Home hides the featured section entirely.
+- Slugs must be unique. `src/lib/projects.ts` throws on a duplicate slug, so `npm run build` fails instead of shipping two cards that point at one page.
+
 ### Starter projects (Owen to confirm/fill in — marked TODO in data file)
 
 1. **Video Game Collection Tracker** — full-stack web app. Stack: React, Tailwind, Node/Express, PostgreSQL, RAWG.io API. *TODO: status, repo link, screenshots.*
@@ -113,7 +120,10 @@ Site-wide info (name, email, socials, intro line) lives in `src/data/site.ts`.
 
 ## 6. Phases & handoffs
 
-Each phase ends with: `npm run build` passes, `npm run lint` passes, a commit, and a line in the **Handoff log**.
+Each phase ends with a commit and a line in the **Handoff log**.
+
+- **Phases 0–2 (docs only, no project yet):** run `git diff --check` before committing (catches whitespace and conflict-marker problems).
+- **Phase 3 onward:** `npm run build` and `npm run lint` must both pass before committing.
 
 ### Phase 0 — Setup (Owen)
 - [ ] Create folder `owenlovett-site`, put `PLAN.md`, `CLAUDE.md`, `AGENTS.md` in it
@@ -126,18 +136,19 @@ Each phase ends with: `npm run build` passes, `npm run lint` passes, a commit, a
 - [ ] Commit: `codex: plan review`
 
 ### Phase 2 — Plan revision (Claude)
-- [ ] Respond to each review point (accept / reject with reason) and update the plan
+- [x] Respond to each review point (accept / reject with reason) and update the plan
 - [ ] Owen approves
 - [ ] Commit: `claude: plan v2`
 
 ### Phase 3 — Scaffold + structure (Claude)
 - [ ] `create-next-app` with TypeScript, Tailwind, ESLint, App Router, `src/` dir
+- [ ] Confirm `package.json` has `build` and `lint` scripts; add `lint` if missing
 - [ ] `src/data/projects.ts` and `src/data/site.ts` with starter content + TODOs
-- [ ] `src/lib/projects.ts` helpers: `getAllProjects`, `getFeaturedProjects`, `getProjectBySlug`
+- [ ] `src/lib/projects.ts` helpers: `getAllProjects`, `getFeaturedProjects`, `getProjectBySlug`, following the §4 ordering rules; throw on duplicate slugs
 - [ ] All routes in §3 exist and render real data with **plain, unstyled** markup
 - [ ] `generateStaticParams` for project pages; `notFound()` for bad slugs
 - [ ] Per-page `metadata`, `sitemap.ts`, `robots.ts`
-- [ ] Placeholder `public/resume.pdf`
+- [ ] Placeholder `public/resume.pdf`, linked everywhere as `/resume.pdf`
 - [ ] Commit: `claude: scaffold and routes`
 
 ### Phase 4 — UI + front end (Codex)
@@ -154,19 +165,28 @@ Each phase ends with: `npm run build` passes, `npm run lint` passes, a commit, a
 ### Phase 5 — Review + bug fix (Codex)
 - [ ] Review Claude's Phase 3 code: correctness, types, edge cases (missing images, no links, empty lists)
 - [ ] Fix bugs in owned files; anything touching data shapes → **Requests** for Claude
-- [ ] Run Lighthouse (Chrome DevTools) on Home + one project page; note scores in Handoff log
+- [ ] Run Lighthouse (Chrome DevTools) on Home + one project page as a **baseline**; note scores in Handoff log (the final check is in Phase 7)
 - [ ] Commit: `codex: review fixes`
 
-### Phase 6 — Deploy (Claude + Owen)
+### Phase 6 — Preview deploy (Claude + Owen)
+The custom domain is **not** attached in this phase, so placeholder content never appears on `owenlovett.com`.
 - [ ] Claude: confirm build output works on Vercel, add Open Graph image, final metadata pass
-- [ ] Owen: import repo in Vercel, deploy, add `owenlovett.com` + `www` in Vercel → Domains, update DNS at the registrar as Vercel instructs
-- [ ] Verify HTTPS works on both `owenlovett.com` and `www.owenlovett.com`
+- [ ] Owen: import repo in Vercel and deploy. Use the `*.vercel.app` URL only; don't add the custom domain yet
+- [ ] Verify on the preview: `/resume.pdf` opens in the browser and the "Download PDF" button downloads it
 - [ ] Commit: `claude: launch prep`
 
 ### Phase 7 — Real content (Owen, with either agent helping)
 - [ ] Replace all TODOs in `src/data/` with real text, links, screenshots
-- [ ] Real `resume.pdf`
+- [ ] Real `public/resume.pdf`
+- [ ] Owen verifies on the preview: real PDF, every project link, screenshots/video, all copy
+- [ ] Mobile Lighthouse on the final preview: Home + the project page with the largest gallery. Home must meet the §7 targets; record both in the Handoff log
 - [ ] Final read-through on a phone
+
+### Phase 8 — Go live (Owen, Claude helping)
+Only after Owen signs off on Phase 7.
+- [ ] Owen: Vercel → Domains, add `owenlovett.com` + `www`, update DNS at the registrar as Vercel instructs
+- [ ] Verify HTTPS works on both `owenlovett.com` and `www.owenlovett.com`
+- [ ] Spot-check `/resume.pdf` and one project page on the live domain
 
 ---
 
@@ -175,7 +195,7 @@ Each phase ends with: `npm run build` passes, `npm run lint` passes, a commit, a
 - Live at `https://owenlovett.com` with HTTPS
 - No TODOs left in `src/data/`
 - Build + lint clean
-- Lighthouse ≥ 90 on Performance, Accessibility, Best Practices, SEO for Home
+- Lighthouse (mobile, on the final Phase 7 preview with real content) ≥ 90 on Performance, Accessibility, Best Practices, SEO for Home
 - Looks right on a phone
 - Owen can explain every file in the repo
 
@@ -201,6 +221,14 @@ One commit per handoff at minimum. Never commit with a failing build.
 - **Project selection (PLAN.md lines 45–46, 64–69).** Adding a fourth featured project leaves the home page order ambiguous. Preserve file order within each group, show up to three featured projects on Home and hide that section when none qualify. Reject duplicate slugs during the build so each card resolves to its own write-up.
 - **Performance check (PLAN.md lines 157, 166–169, 178).** Phase 5 scores may miss the impact of real screenshots and video. Repeat the mobile Lighthouse run on the final preview with the largest project gallery and Home, then check Home against the four 90-point targets.
 
+### Claude response (Phase 2)
+
+1. **Build and lint timing — Accepted.** §6 now says the build + lint gate applies from Phase 3 onward; documentation-only handoffs (Phases 0–2) use `git diff --check` instead. Phase 3 explicitly requires a `lint` script in `package.json` (recent `create-next-app` versions set it up, but we verify rather than assume).
+2. **Resume URL — Accepted.** Correct: Next.js serves `public/` at the site root, so `/public/resume.pdf` would 404. §3 and Phase 3 now say the file lives at `public/resume.pdf` and is linked as `/resume.pdf` for both view and download. Phase 6 adds a check of both actions on the deployed preview.
+3. **Launch order — Accepted.** Phase 6 now deploys only to Vercel's `*.vercel.app` URL; the custom domain is not attached. A new **Phase 8 — Go live** attaches `owenlovett.com` + `www` only after Owen signs off on real content in Phase 7. Domain/DNS steps moved from Phase 6 to Phase 8.
+4. **Project selection — Accepted.** Added ordering rules to §4: file order is preserved within each group (featured first on `/projects`); Home shows at most 3 featured projects (first 3 in file order) and hides the section when none are featured. `src/lib/projects.ts` will throw at build time on a duplicate slug, so a bad data edit fails `npm run build` instead of shipping a broken link. No new dependencies needed.
+5. **Performance check — Accepted.** Phase 5's Lighthouse run stays as a baseline. Phase 7 adds a mobile Lighthouse run on the final preview for Home and the project page with the largest gallery; the §7 targets are checked against that run, not the Phase 5 one.
+
 ## Requests
 *(Either agent: things you need the other owner to change. Format: `- [from → to] request — status`)*
 
@@ -208,3 +236,4 @@ One commit per handoff at minimum. Never commit with a failing build.
 *(Append one line per handoff: date, who, phase, what's done, what's next)*
 - 2026-12-19 — claude — Phase 0 prep — wrote PLAN.md, CLAUDE.md, AGENTS.md — next: Owen sets up repo, then Codex Phase 1
 - 2026-12-19 — codex — Phase 1 — reviewed the plan and recorded three must-fix issues and two suggestions — next: Owen approves handoff, then Claude responds to each finding in Phase 2
+- 2026-12-19 — claude — Phase 2 — accepted all 5 review points; plan v2: build/lint gate starts in Phase 3, resume linked as `/resume.pdf`, Phase 6 is preview-only with a new Phase 8 go-live, project ordering + duplicate-slug rules, final mobile Lighthouse moved to Phase 7 — next: Owen approves plan v2, then Claude Phase 3
