@@ -13,7 +13,6 @@ export const site = {
   description: "TODO: one-sentence site description for search results.",
 
   links: {
-    email: "olovett214@gmail.com",
     github: "https://github.com/owenlovett",
     linkedin: "https://www.linkedin.com/in/owen-lovett-30a53b1a9/",
   },

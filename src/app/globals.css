@@ -7,7 +7,7 @@
   --ink: light-dark(#171717, #f5f5f5);
   --muted: light-dark(#585858, #b3b3b3);
   --line: light-dark(#d6d6d6, #393939);
-  --accent: light-dark(#914c00, #ffbe48);
+  --accent: light-dark(#6D28D9, #A78BFA);
   --code: var(--jetbrains), monospace;
 }
 
@@ -112,7 +112,7 @@ main > h1::before, .reading h2::before, .featured h2::before, .reading > h1:firs
   align-items: center;
   gap: 18px;
   background: var(--accent);
-  color: var(--paper);
+  color: light-dark(#fff, #111);
   padding: 12px 21px;
   border-radius: 6px;
 }

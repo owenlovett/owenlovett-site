@@ -17,7 +17,7 @@ This file is the single source of truth for both AI agents. **Claude** (planner 
 
 **Non-goals (v1)**
 - No backend, database, CMS, or login
-- No contact form — `mailto:` link only
+- No contact form — contact via LinkedIn and the resume
 - No blog (can be added in v2)
 - No analytics beyond what Vercel provides free
 
@@ -42,14 +42,14 @@ No other dependencies without a note in the **Requests** section below.
 
 | Route | Purpose |
 |---|---|
-| `/` | Home: name, one-line intro, featured projects (2–3), links to resume / GitHub / LinkedIn / email |
+| `/` | Home: name, one-line intro, featured projects (2–3), links to resume / GitHub / LinkedIn |
 | `/projects` | All projects as cards, featured first |
 | `/projects/[slug]` | One project's full write-up, images, links |
 | `/about` | Short bio: CS degree (Cal Poly Pomona, Dec 2024), AI training/review work, interests, what I'm looking for |
 | `/resume` | Embedded/summary view + "Download PDF" button. File lives at `public/resume.pdf`; link to it as `/resume.pdf` (Next.js serves `public/` at the site root) |
 | 404 | Friendly not-found page with link home |
 
-Global: header nav (Home, Projects, About, Resume), footer (GitHub, LinkedIn, email, © year).
+Global: header nav (Home, Projects, About, Resume), footer (GitHub, LinkedIn, © year).
 
 ---
 
@@ -79,7 +79,7 @@ export interface Project {
 }
 ```
 
-Site-wide info (name, email, socials, intro line) lives in `src/data/site.ts`.
+Site-wide info (name, socials, intro line) lives in `src/data/site.ts`.
 
 ### Ordering & selection rules
 
@@ -244,3 +244,4 @@ One commit per handoff at minimum. Never commit with a failing build.
 - 2026-12-19 — claude — Phase 3 — scaffolded Next.js 16.5 (TS, Tailwind, ESLint, App Router, `src/`); data files with TODO placeholders for both projects; ordering helpers that throw on duplicate slugs; all §3 routes in plain markup; metadata, sitemap, robots; placeholder `/resume.pdf`. `next.config.ts` turns off Cache Components (so bad slugs get a real 404) and Next's AGENTS.md auto-edits. Build + lint pass — next: Owen approves, then Codex Phase 4
 - 2026-12-19 — codex — Phase 4 — styled all routes, added responsive navigation, original artwork and empty states, verified keyboard controls and both themes at 375/768/1280px, build and lint passed — next: Owen approves, then Codex Phase 5
 - 2026-12-19 — codex — Phase 4 revision — completed coder-style redesign, removed visible statuses while retaining project data, updated intro and contact links in src/data/site.ts with Owen’s one-time approval, verified both themes at all three widths, keyboard controls, reduced motion, build and lint — next: Owen reviews before Phase 5
+- 2026-12-19 — codex — Phase 4 polish — switched the accent to violet and removed email from the site at Owen’s request. Contact is via LinkedIn and the resume. Build, lint and all 42 page, theme and width checks passed — next: Owen reviews before Phase 5

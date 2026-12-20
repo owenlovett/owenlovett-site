@@ -8,12 +8,11 @@ export function ready(value?: string): value is string {
 }
 
 export function Contacts() {
-  const { github, linkedin, email } = site.links;
+  const { github, linkedin } = site.links;
   return (
     <div className="contacts">
       {ready(github) && <a href={github}>github</a>}
       {ready(linkedin) && <a href={linkedin}>linkedin</a>}
-      {ready(email) && <a href={`mailto:${email}`}>email</a>}
     </div>
   );
 }
