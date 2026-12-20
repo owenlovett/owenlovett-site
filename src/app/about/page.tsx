@@ -12,20 +12,11 @@ export const metadata = pageMetadata({
 });
 
 export default function AboutPage() {
-  const { about } = site;
-
-  const sections = [
-    ["Education", about.education],
-    ["Work", about.work],
-    ["Interests", about.interests],
-    ["What I’m looking for", about.lookingFor],
-  ];
-
   return (
     <article className="reading">
       <h1>about</h1>
-      {sections.map(([title, copy]) => ready(copy) && (
-        <section key={title}><h2>{title}</h2><p>{copy}</p></section>
+      {site.about.filter(ready).map((paragraph) => (
+        <p key={paragraph}>{paragraph}</p>
       ))}
       <div className="actions">
         <Link className="button" href="/resume">View resume →</Link>

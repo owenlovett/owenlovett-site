@@ -17,10 +17,10 @@ export const site = {
     linkedin: "https://www.linkedin.com/in/owen-lovett-30a53b1a9/",
   },
 
-  about: {
-    education: "Computer Science degree, Cal Poly Pomona, December 2024.",
-    work: "TODO: describe AI training/review work.",
-    interests: "TODO: interests.",
-    lookingFor: "TODO: what kind of role I'm looking for.",
-  },
+  // About page body: one string per paragraph, shown in this order.
+  about: [
+    "Hello! I'm a software developer based in Southern California. I graduated from Cal Poly Pomona in December 2024 with a B.S. in Computer Science.",
+    "Right now I work in AI training at Handshake AI, where I evaluate and review AI model responses. It's given me a close look at how these systems reason and where they fail. I'm also interested in game development, and I'm open to software and IT roles.",
+    "Outside of programming, I'm usually playing video games or working on my aquariums.",
+  ],
 };
