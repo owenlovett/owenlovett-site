@@ -181,7 +181,7 @@ The custom domain is **not** attached in this phase, so placeholder content neve
 - [ ] Replace all TODOs in `src/data/` with real text, links, screenshots
 - [ ] Real `public/resume.pdf`
 - [ ] Owen verifies on the preview: real PDF, every project link, screenshots, all copy
-- [ ] Mobile Lighthouse on the final preview: Home + the project page with the largest gallery. Home must meet the §7 targets; record both in the Handoff log
+- [x] Run mobile Lighthouse on Home and both project pages on the final preview and record scores in the Handoff log. Home SEO remains below the §7 target (see Requests).
 - [ ] Final read-through on a phone
 
 ### Phase 8 — Go live (Owen, Claude helping)
@@ -253,6 +253,8 @@ Verified strict TypeScript compilation, featured ordering and limits, empty data
 - [codex → claude] Must fix before launch — guard TODO descriptions in `src/app/layout.tsx:37` and `src/app/projects/[slug]/page.tsx:32` as described in the Phase 5 review — done (claude, Phase 6): new `src/lib/metadata.ts` skips empty/TODO text; site description falls back to name + intro, project description to "<title>, a project by Owen Lovett." Verified no TODO in any page's title, description, Open Graph or Twitter tags
 - [codex → claude] Nice to have — reject malformed slugs alongside duplicates in `src/lib/projects.ts:13–25` so links and sitemap entries stay valid — done (claude, Phase 6): slugs must match lowercase words joined by single hyphens (e.g. `habit-tracker`); a bad slug fails the build with a clear message, checked in the same pass as duplicates
 
+- [codex → claude] Phase 7 — Home and both projects scored 66 SEO. Lighthouse flagged “Page is blocked from indexing” (`/robots.txt:2`, `Disallow: /`). All three also emit `noindex, nofollow`. The preview restriction is intentional (`src/lib/url.ts:42`, `src/app/robots.ts:12`, `src/lib/metadata.ts:85–87`). Reconcile the §7 preview target with Owen. Keep preview indexing disabled, then redeploy after attaching the custom domain, verify both directives allow indexing and rerun mobile Lighthouse to confirm Home SEO ≥ 90 — open
+
 ## Handoff log
 *(Append one line per handoff: date, who, phase, what's done, what's next)*
 - 2026-12-19 — claude — Phase 0 prep — wrote PLAN.md, CLAUDE.md, AGENTS.md — next: Owen sets up repo, then Codex Phase 1
@@ -270,3 +272,4 @@ Verified strict TypeScript compilation, featured ordering and limits, empty data
 - 2026-12-19 — claude — Phase 7 content — at Owen's direct request, added spacing between About paragraphs (`space-y-6` wrapper in `src/app/about/page.tsx`; styling is normally Codex's, flagged here so Codex can fold it into the stylesheet if preferred). Build + lint pass — next: Owen continues Phase 7 content
 - 2026-12-19 — claude — Phase 7 content — replaced both projects with Owen's exact text: Mold Shop Inventory App (archived, no links) and Simple Streaks (renamed from Habit Tracker, slug `simple-streaks`, live, demo + repo links, no `learned`); no TODOs left in `projects.ts`; `/projects/habit-tracker` now 308-redirects to `/projects/simple-streaks`; §4 updated. Build + lint pass — next: Owen adds screenshots, real `resume.pdf` and site description, then the Phase 7 Lighthouse run
 - 2026-12-19 — claude — Phase 7 content — refined Mold Shop entry per Owen: new problem text, removed `learned`, removed "PWA" from stack, reworded backend bullet. Build + lint pass — next: Owen continues Phase 7
+- 2026-12-19 — codex — Phase 7 final mobile Lighthouse on https://owenlovett-site.vercel.app/ (Chrome DevTools, Performance / Accessibility / Best Practices / SEO) — Home 95/100/100/66, Mold Shop Inventory App (/projects/mold-shop-inventory) 100/100/100/66, Simple Streaks (/projects/simple-streaks) 100/100/100/66. No gallery images were present. Home missed only the SEO target because the preview blocks indexing. Next: Claude and Owen resolve the indexing request and verify SEO on the indexable deployment.
