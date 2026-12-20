@@ -88,12 +88,12 @@ Site-wide info (name, socials, intro line) lives in `src/data/site.ts`.
 - Home: the first 3 featured projects in file order (more than 3 with `featured: true` is allowed; extras just don't show on Home). If none are featured, Home hides the featured section entirely.
 - Slugs must be unique. `src/lib/projects.ts` throws on a duplicate slug, so `npm run build` fails instead of shipping two cards that point at one page.
 
-### Starter projects (Owen to confirm/fill in — marked TODO in data file)
+### Projects (v1, final)
 
-Only these two in v1. Do not add any other projects to `projects.ts` until Owen says so.
+Only these two in v1, in this order. Do not add any other projects to `projects.ts` until Owen says so. Content is Owen's exact text (Phase 7); don't rewrite it.
 
-1. **Mold Shop Inventory App** — inventory app built for a local mold shop; deployed on Railway, the deployment has since lapsed, so no demo link. Shown with screenshots (use sample data, not the shop's real inventory). *TODO: stack, repo link, screenshots.*
-2. **Habit Tracker** — *TODO: Owen to supply tagline, stack, status, what he built, repo/demo links, screenshots.* Do not invent details; leave clear TODO placeholders.
+1. **Mold Shop Inventory App** (`mold-shop-inventory`) — 2026, archived. Inventory and purchase-order tracker built for a small plastic mold shop. The Railway deployment has lapsed, so no links. No screenshots yet (`images: []`).
+2. **Simple Streaks** (`simple-streaks`) — 2026, live. Habit tracker with streaks, a completion heatmap and real-time sync. Demo and repo links. No `learned` text, and no screenshots yet (`images: []`). Renamed from "Habit Tracker" (`habit-tracker`) in Phase 7; `next.config.ts` permanently redirects `/projects/habit-tracker` to `/projects/simple-streaks`.
 
 Both are `featured: true`, so Home shows both.
 
@@ -268,3 +268,4 @@ Verified strict TypeScript compilation, featured ordering and limits, empty data
 - 2026-12-19 — codex — Phase 6 fix — external links and PDF viewing open in new tabs with accessible notices and noopener noreferrer. Verified same-tab navigation, PDF download, build and lint locally. Next: Owen checks the Vercel preview.
 - 2026-12-19 — claude — Phase 7 content — replaced the About page body with Owen's exact text (three paragraphs, stored as `site.about` in `src/data/site.ts`); the four headed sections became plain paragraphs because the new text doesn't split into those headings. Build + lint pass — next: Owen continues Phase 7 content
 - 2026-12-19 — claude — Phase 7 content — at Owen's direct request, added spacing between About paragraphs (`space-y-6` wrapper in `src/app/about/page.tsx`; styling is normally Codex's, flagged here so Codex can fold it into the stylesheet if preferred). Build + lint pass — next: Owen continues Phase 7 content
+- 2026-12-19 — claude — Phase 7 content — replaced both projects with Owen's exact text: Mold Shop Inventory App (archived, no links) and Simple Streaks (renamed from Habit Tracker, slug `simple-streaks`, live, demo + repo links, no `learned`); no TODOs left in `projects.ts`; `/projects/habit-tracker` now 308-redirects to `/projects/simple-streaks`; §4 updated. Build + lint pass — next: Owen adds screenshots, real `resume.pdf` and site description, then the Phase 7 Lighthouse run

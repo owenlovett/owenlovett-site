@@ -8,7 +8,7 @@ import { projects, type Project } from "@/data/projects";
 const HOME_FEATURED_LIMIT = 3;
 
 // A valid slug is lowercase letters and digits in words joined by single
-// hyphens: "habit-tracker", "app-2". Rejects "", "Habit", "a/b", "one#two",
+// hyphens: "simple-streaks", "app-2". Rejects "", "Habit", "a/b", "one#two",
 // "-x", "x-" and "a--b", which can't safely be one URL segment.
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -20,7 +20,7 @@ function assertValidSlugs(list: Project[]): void {
   for (const project of list) {
     if (!SLUG_PATTERN.test(project.slug)) {
       throw new Error(
-        `Invalid project slug "${project.slug}" in src/data/projects.ts. Use lowercase letters, digits and single hyphens, e.g. "habit-tracker".`,
+        `Invalid project slug "${project.slug}" in src/data/projects.ts. Use lowercase letters, digits and single hyphens, e.g. "simple-streaks".`,
       );
     }
     if (seen.has(project.slug)) {
