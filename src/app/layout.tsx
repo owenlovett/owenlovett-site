@@ -33,7 +33,7 @@ const initTheme = `
 // "Projects | Owen Lovett".
 export const metadata: Metadata = {
   // Base for turning relative URLs (canonical links, the Open Graph image)
-  // into absolute ones. siteUrl is the address this build is served from.
+  // into absolute ones. siteUrl is always https://owenlovett.com.
   metadataBase: new URL(siteUrl),
   ...pageMetadata({ path: "/" }),
   title: {

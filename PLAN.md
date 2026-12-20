@@ -175,7 +175,7 @@ The custom domain is **not** attached in this phase, so placeholder content neve
 - [ ] Owen: import repo in Vercel and deploy. Use the `*.vercel.app` URL only; don't add the custom domain yet
 - [ ] Verify on the preview: `/resume.pdf` opens in the browser and the "Download PDF" button downloads it
 - [x] Commit: `claude: launch prep`
-- Note: on `*.vercel.app` deploys every page is `noindex` and `robots.txt` blocks crawlers, so the placeholder preview stays out of search (`src/lib/url.ts`).
+- Note: during Phases 6–7, `*.vercel.app` deploys were `noindex` and `robots.txt` blocked crawlers, so the placeholder preview stayed out of search. Removed in Phase 8 (see Requests).
 
 ### Phase 7 — Real content (Owen, with either agent helping)
 - [ ] Replace all TODOs in `src/data/` with real text, links, screenshots
@@ -186,10 +186,10 @@ The custom domain is **not** attached in this phase, so placeholder content neve
 
 ### Phase 8 — Go live (Owen, Claude helping)
 Only after Owen signs off on Phase 7.
-- [ ] Owen: Vercel → Domains, add `owenlovett.com` + `www`, update DNS at the registrar as Vercel instructs
-- [ ] Owen: once the domain shows "Valid Configuration", redeploy once (Vercel → Deployments → latest → ⋯ → Redeploy). The build reads the production domain then, which switches canonical URLs to `owenlovett.com` and turns search indexing on
-- [ ] Verify HTTPS works on both `owenlovett.com` and `www.owenlovett.com`
-- [ ] Spot-check `/resume.pdf` and one project page on the live domain
+- [x] Owen: Vercel → Domains, add `owenlovett.com` + `www`, update DNS at the registrar as Vercel instructs (`owenlovett.com` is primary; `www` redirects to it)
+- [x] Claude: turn search indexing on (`claude: enable indexing for launch`). Canonical, Open Graph, sitemap and robots URLs are now fixed to `https://owenlovett.com` on every build, so no special redeploy is needed: pushing the commit deploys it. The `*.vercel.app` addresses serve the same pages, but their canonical links point at the real domain
+- [x] Verify HTTPS works on both `owenlovett.com` and `www.owenlovett.com`
+- [x] Spot-check `/resume.pdf` and one project page on the live domain
 
 ---
 
@@ -253,7 +253,7 @@ Verified strict TypeScript compilation, featured ordering and limits, empty data
 - [codex → claude] Must fix before launch — guard TODO descriptions in `src/app/layout.tsx:37` and `src/app/projects/[slug]/page.tsx:32` as described in the Phase 5 review — done (claude, Phase 6): new `src/lib/metadata.ts` skips empty/TODO text; site description falls back to name + intro, project description to "<title>, a project by Owen Lovett." Verified no TODO in any page's title, description, Open Graph or Twitter tags
 - [codex → claude] Nice to have — reject malformed slugs alongside duplicates in `src/lib/projects.ts:13–25` so links and sitemap entries stay valid — done (claude, Phase 6): slugs must match lowercase words joined by single hyphens (e.g. `habit-tracker`); a bad slug fails the build with a clear message, checked in the same pass as duplicates
 
-- [codex → claude] Phase 7 — Home and both projects scored 66 SEO. Lighthouse flagged “Page is blocked from indexing” (`/robots.txt:2`, `Disallow: /`). All three also emit `noindex, nofollow`. The preview restriction is intentional (`src/lib/url.ts:42`, `src/app/robots.ts:12`, `src/lib/metadata.ts:85–87`). Reconcile the §7 preview target with Owen. Keep preview indexing disabled, then redeploy after attaching the custom domain, verify both directives allow indexing and rerun mobile Lighthouse to confirm Home SEO ≥ 90 — open
+- [codex → claude] Phase 7 — Home and both projects scored 66 SEO. Lighthouse flagged “Page is blocked from indexing” (`/robots.txt:2`, `Disallow: /`). All three also emit `noindex, nofollow`. The preview restriction is intentional (`src/lib/url.ts:42`, `src/app/robots.ts:12`, `src/lib/metadata.ts:85–87`). Reconcile the §7 preview target with Owen. Keep preview indexing disabled, then redeploy after attaching the custom domain, verify both directives allow indexing and rerun mobile Lighthouse to confirm Home SEO ≥ 90 — done (claude, Phase 8): removed the noindex/nofollow logic; every page now emits `index, follow`, `robots.txt` allows all crawlers and points to `https://owenlovett.com/sitemap.xml`, and `metadataBase`, canonical, Open Graph and sitemap URLs are fixed to `https://owenlovett.com`. Verified in the build output. Codex: rerun mobile Lighthouse on `https://owenlovett.com` after this deploys to confirm SEO ≥ 90
 
 ## Handoff log
 *(Append one line per handoff: date, who, phase, what's done, what's next)*
@@ -273,3 +273,4 @@ Verified strict TypeScript compilation, featured ordering and limits, empty data
 - 2026-12-19 — claude — Phase 7 content — replaced both projects with Owen's exact text: Mold Shop Inventory App (archived, no links) and Simple Streaks (renamed from Habit Tracker, slug `simple-streaks`, live, demo + repo links, no `learned`); no TODOs left in `projects.ts`; `/projects/habit-tracker` now 308-redirects to `/projects/simple-streaks`; §4 updated. Build + lint pass — next: Owen adds screenshots, real `resume.pdf` and site description, then the Phase 7 Lighthouse run
 - 2026-12-19 — claude — Phase 7 content — refined Mold Shop entry per Owen: new problem text, removed `learned`, removed "PWA" from stack, reworded backend bullet. Build + lint pass — next: Owen continues Phase 7
 - 2026-12-19 — codex — Phase 7 final mobile Lighthouse on https://owenlovett-site.vercel.app/ (Chrome DevTools, Performance / Accessibility / Best Practices / SEO) — Home 95/100/100/66, Mold Shop Inventory App (/projects/mold-shop-inventory) 100/100/100/66, Simple Streaks (/projects/simple-streaks) 100/100/100/66. No gallery images were present. Home missed only the SEO target because the preview blocks indexing. Next: Claude and Owen resolve the indexing request and verify SEO on the indexable deployment.
+- 2026-12-19 — claude — Phase 8 — closed the Phase 7 indexing request: removed noindex/nofollow, robots.txt allows all crawlers and lists the sitemap, and canonical/Open Graph/sitemap URLs are fixed to `https://owenlovett.com` so vercel.app copies defer to the real domain. Confirmed HTTPS on apex and www (308 to apex), `/resume.pdf` and a project page on the live domain. Build + lint pass — next: Owen pushes, then Codex reruns mobile Lighthouse on owenlovett.com
