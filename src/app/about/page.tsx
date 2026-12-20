@@ -15,9 +15,12 @@ export default function AboutPage() {
   return (
     <article className="reading">
       <h1>about</h1>
-      {site.about.filter(ready).map((paragraph) => (
-        <p key={paragraph}>{paragraph}</p>
-      ))}
+      {/* space-y-6 adds a gap between paragraphs (Tailwind resets <p> margins). */}
+      <div className="space-y-6">
+        {site.about.filter(ready).map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </div>
       <div className="actions">
         <Link className="button" href="/resume">View resume →</Link>
         <Link href="/projects">All projects</Link>
