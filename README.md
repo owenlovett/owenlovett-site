@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# owenlovett.com
 
-## Getting Started
+My personal portfolio site: who I am, what I've built, and my resume.
 
-First, run the development server:
+**Live:** [owenlovett.com](https://owenlovett.com)
+
+## Stack
+
+- [Next.js](https://nextjs.org) (App Router) with TypeScript
+- [Tailwind CSS](https://tailwindcss.com)
+- Deployed on [Vercel](https://vercel.com); every push to `main` deploys automatically
+
+## Features
+
+- Terminal-inspired design with monospace type and a violet accent
+- Light and dark mode: follows the system setting, with a toggle that remembers your choice
+- Project pages generated from a single data file
+- Resume viewable online and downloadable as a PDF
+- Responsive from phones to desktops, keyboard accessible
+- SEO basics: per-page metadata, Open Graph image, sitemap and robots.txt
+- Mobile Lighthouse scores of 98+ on every page at launch
+
+## Running locally
+
+Requires [Node.js](https://nodejs.org) (LTS).
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Other commands:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build   # production build
+npm run lint    # lint check
+```
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+  app/              Pages and routes (home, projects, about, resume, 404)
+  components/       UI components
+  data/
+    projects.ts     All project content
+    site.ts         Name, tagline and social links
+  lib/
+    projects.ts     Helpers for ordering and looking up projects
+public/
+  resume.pdf        Resume served at /resume.pdf
+  projects/<slug>/  Project screenshots
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Adding a project
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Add an entry to `src/data/projects.ts`. The order in that file is the display order, and projects with `featured: true` appear on the home page. Screenshots go in `public/projects/<slug>/`. Slugs must be unique; the build fails on a duplicate.
 
-## Deploy on Vercel
+## How I built this
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+I built this site with two AI coding agents working in defined roles, with me directing and approving each step:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Claude** wrote the plan and implemented the structure: scaffold, data model, routes, metadata and SEO.
+- **Codex** reviewed the plan, owned the visual design and front end, and reviewed Claude's code for bugs.
+
+The process is documented in the repo:
+
+- [`PLAN.md`](PLAN.md): the build plan, broken into phases with handoffs. It includes Codex's plan review and Claude's response to each point, requests between the agents, Lighthouse results, and a handoff log of every step.
+- [`CLAUDE.md`](CLAUDE.md) and [`AGENTS.md`](AGENTS.md): each agent's role and rules, including which files it owns.
+- Commit messages are prefixed with who made the change (`owen:`, `claude:`, `codex:`).
+
+I made the product and design decisions, reviewed every change, and tested each phase in the browser before moving on. The site launched in stages: a preview deployment first, with search indexing blocked, and the custom domain attached only after the real content was in place.
