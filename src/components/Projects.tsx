@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NewTabLink } from "./NewTabLink";
 import type { Project } from "@/data/projects";
 import { site } from "@/data/site";
 import { ProjectImages } from "./ProjectImages";
@@ -11,8 +12,8 @@ export function Contacts() {
   const { github, linkedin } = site.links;
   return (
     <div className="contacts">
-      {ready(github) && <a href={github}>github</a>}
-      {ready(linkedin) && <a href={linkedin}>linkedin</a>}
+      {ready(github) && <NewTabLink href={github}>github</NewTabLink>}
+      {ready(linkedin) && <NewTabLink href={linkedin}>linkedin</NewTabLink>}
     </div>
   );
 }

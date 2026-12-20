@@ -4,6 +4,7 @@
 // at the site root, so its URL is /resume.pdf (NOT /public/resume.pdf).
 
 import { site } from "@/data/site";
+import { NewTabLink } from "@/components/NewTabLink";
 import { pageMetadata } from "@/lib/metadata";
 
 const RESUME_URL = "/resume.pdf";
@@ -20,7 +21,7 @@ export default function ResumePage() {
       <h1>Resume</h1>
       <ul className="actions">
         <li>
-          <a href={RESUME_URL}>View PDF</a>
+          <NewTabLink href={RESUME_URL}>View PDF</NewTabLink>
         </li>
         <li>
           {/* `download` asks the browser to save the file instead of opening it. */}
@@ -35,7 +36,7 @@ export default function ResumePage() {
       <object data={RESUME_URL} type="application/pdf" aria-label="Resume PDF">
         <p>
           Your browser can&apos;t show the PDF here.{" "}
-          <a href={RESUME_URL}>Open the resume PDF</a>.
+          <NewTabLink href={RESUME_URL}>Open the resume PDF</NewTabLink>.
         </p>
       </object>
     </>

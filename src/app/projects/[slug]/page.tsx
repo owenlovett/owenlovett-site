@@ -1,4 +1,5 @@
 import { ProjectImages } from "@/components/ProjectImages";
+import { NewTabLink } from "@/components/NewTabLink";
 import { ready, Tags } from "@/components/Projects";
 // One project's write-up: "/projects/<slug>"
 //
@@ -58,8 +59,8 @@ export default async function ProjectPage({
       {ready(project.tagline) && <p className="lead">{project.tagline}</p>}
       {(ready(repo) || ready(demo)) && (
         <div className="actions">
-          {ready(repo) && <a className="button" href={repo}>Source code ↗</a>}
-          {ready(demo) && <a href={demo}>Live demo ↗</a>}
+          {ready(repo) && <NewTabLink className="button" href={repo}>Source code</NewTabLink>}
+          {ready(demo) && <NewTabLink href={demo}>Live demo</NewTabLink>}
         </div>
       )}
       {!ready(project.problem) && !built.length && !ready(project.learned) && (
