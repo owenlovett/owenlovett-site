@@ -33,20 +33,18 @@ export const projects: Project[] = [
     status: "archived",
     year: 2026,
     featured: true,
-    stack: ["Python", "FastAPI", "SQLite", "JavaScript", "PWA", "Railway"],
+    stack: ["Python", "FastAPI", "SQLite", "JavaScript", "Railway"],
     problem:
-      "A local mold shop tracked materials and purchase orders in an outdated Microsoft Access database and a set of Excel sheets that kept causing problems. I built a mobile-first web app to replace them, designed around how the shop actually worked, and demoed it to the owner.",
+      "A local mold shop tracked materials and purchase orders in an outdated Microsoft Access database and a set of Excel sheets that kept causing problems. I built a mobile-first web app to replace them, designed for shop staff who aren't comfortable with technology.",
     built: [
       "Material tracking by name and size, with low-stock thresholds, red highlighting, live search and low-stock filters",
       "Purchase order tracking that matches the shop's workflow: placing an order doesn't change inventory, and marking it received does",
-      "A FastAPI backend with SQLite, deployed on Railway and installable as a home-screen app (PWA)",
+      "A FastAPI backend with SQLite, deployed on Railway and installable on phones like a native app (PWA)",
       "Shared shop login with signed session cookies, plus a separate admin password checked on the server for destructive actions",
       "A UI built for non-technical users: plainly labeled buttons, large tap targets and confirmations before anything destructive",
       "CSV import/export, which also gives the shop an easy way to move its existing spreadsheet data in and out",
       "Auto-refresh",
     ],
-    learned:
-      "The hardest part was figuring out what the shop actually needed and what to build to solve their problem, not the code itself.",
     links: {},
     images: [],
   },
