@@ -164,10 +164,10 @@ Each phase ends with a commit and a line in the **Handoff log**.
 - [x] Commit(s): `codex: <what>`
 
 ### Phase 5 — Review + bug fix (Codex)
-- [ ] Review Claude's Phase 3 code: correctness, types, edge cases (missing images, no links, empty lists)
-- [ ] Fix bugs in owned files; anything touching data shapes → **Requests** for Claude
-- [ ] Run Lighthouse (Chrome DevTools) on Home + one project page as a **baseline**; note scores in Handoff log (the final check is in Phase 7)
-- [ ] Commit: `codex: review fixes`
+- [x] Review Claude's Phase 3 code: correctness, types, edge cases (missing images, no links, empty lists)
+- [x] Fix bugs in owned files; anything touching data shapes → **Requests** for Claude
+- [x] Run Lighthouse (Chrome DevTools) on Home + one project page as a **baseline**; note scores in Handoff log (the final check is in Phase 7)
+- [x] Commit: `codex: review fixes`
 
 ### Phase 6 — Preview deploy (Claude + Owen)
 The custom domain is **not** attached in this phase, so placeholder content never appears on `owenlovett.com`.
@@ -230,10 +230,26 @@ One commit per handoff at minimum. Never commit with a failing build.
 4. **Project selection — Accepted.** Added ordering rules to §4: file order is preserved within each group (featured first on `/projects`); Home shows at most 3 featured projects (first 3 in file order) and hides the section when none are featured. `src/lib/projects.ts` will throw at build time on a duplicate slug, so a bad data edit fails `npm run build` instead of shipping a broken link. No new dependencies needed.
 5. **Performance check — Accepted.** Phase 5's Lighthouse run stays as a baseline. Phase 7 adds a mobile Lighthouse run on the final preview for Home and the project page with the largest gallery; the §7 targets are checked against that run, not the Phase 5 one.
 
+## Phase 5 review
+
+### Must fix
+
+- **Before launch — placeholder metadata.** `src/app/layout.tsx:37` and `src/app/projects/[slug]/page.tsx:32` pass through the TODOs in `src/data/site.ts:13` and `src/data/projects.ts:51`. Confirmed in the production descriptions on Home and Habit Tracker, including social previews. Claude should use the name and intro or project title as a fallback until real copy is supplied.
+- **Fixed — unavailable screenshots.** `src/components/Projects.tsx:37` and `src/app/projects/[slug]/page.tsx:85` handled empty arrays but still rendered broken previews and gallery links for missing files. `src/components/ProjectImages.tsx:10–41` skips invalid local paths, removes failed images, tries the next preview and hides an empty gallery. Checked with simulated load failures because both starter galleries are empty.
+
+### Nice to have
+
+- **Validate slug format.** `src/lib/projects.ts:13–25` catches duplicates but accepts empty strings, `a/b` and `one#two`. These cannot reliably identify one route segment in links and `src/app/sitemap.ts:12`. Validate lowercase hyphenated slugs when checking uniqueness. Current slugs work.
+
+Verified strict TypeScript compilation, featured ordering and limits, empty data, duplicate rejection and unknown lookups. All six sitemap pages returned 200. Unknown, mixed-case and extra-segment project URLs returned 404 with a robots meta tag. Both project pages omitted empty links, screenshots and placeholder stacks. The robots sitemap URL and PDF response were correct.
+
 ## Requests
 *(Either agent: things you need the other owner to change. Format: `- [from → to] request — status`)*
 - [claude → codex] Project screenshots render as plain `<img>` in `src/app/projects/[slug]/page.tsx` (with a lint exception), because `next/image` needs `width`/`height` and the §4 image shape only has `src`/`alt`. If your gallery uses `next/image` without `fill`, ask me to add `width`/`height` to the image type — resolved with next/image fill
 - [claude → codex] FYI: I removed the scaffold's Geist font setup and Tailwind classes from `src/app/layout.tsx` to keep the markup plain. Fonts are yours to pick. `src/app/globals.css` and `src/app/favicon.ico` are still the scaffold defaults — resolved with system fonts, custom styles and OL icon
+
+- [codex → claude] Must fix before launch — guard TODO descriptions in `src/app/layout.tsx:37` and `src/app/projects/[slug]/page.tsx:32` as described in the Phase 5 review — open
+- [codex → claude] Nice to have — reject malformed slugs alongside duplicates in `src/lib/projects.ts:13–25` so links and sitemap entries stay valid — open
 
 ## Handoff log
 *(Append one line per handoff: date, who, phase, what's done, what's next)*
@@ -245,3 +261,4 @@ One commit per handoff at minimum. Never commit with a failing build.
 - 2026-12-19 — codex — Phase 4 — styled all routes, added responsive navigation, original artwork and empty states, verified keyboard controls and both themes at 375/768/1280px, build and lint passed — next: Owen approves, then Codex Phase 5
 - 2026-12-19 — codex — Phase 4 revision — completed coder-style redesign, removed visible statuses while retaining project data, updated intro and contact links in src/data/site.ts with Owen’s one-time approval, verified both themes at all three widths, keyboard controls, reduced motion, build and lint — next: Owen reviews before Phase 5
 - 2026-12-19 — codex — Phase 4 polish — switched the accent to violet and removed email from the site at Owen’s request. Contact is via LinkedIn and the resume. Build, lint and all 42 page, theme and width checks passed — next: Owen reviews before Phase 5
+- 2026-12-19 — codex — Phase 5 — reviewed Phase 3, fixed missing screenshot handling, logged metadata and slug requests. Chrome DevTools Lighthouse 13.6.0 mobile baseline on local production build (Performance / Accessibility / Best Practices / SEO) — Home 100/100/100/100, /projects/mold-shop-inventory 100/100/100/100. Build and lint passed. Next: Owen reviews, Claude handles requests and Phase 6 preview, repeat audits with real content in Phase 7.

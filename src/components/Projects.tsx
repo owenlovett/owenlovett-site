@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Project } from "@/data/projects";
 import { site } from "@/data/site";
-import Image from "next/image";
+import { ProjectImages } from "./ProjectImages";
 
 export function ready(value?: string): value is string {
   return !!value?.trim() && !value.trimStart().startsWith("TODO");
@@ -34,12 +34,7 @@ export function Grid({ projects, heading: Heading }: {
     <ul className="grid gap-6 md:grid-cols-2">
       {projects.map(project => (
         <li key={project.slug} className="card">
-          {project.images[0] && (
-            <div className="preview">
-              <Image fill src={project.images[0].src} alt={project.images[0].alt}
-                sizes="(max-width: 767px) 90vw, (max-width: 1100px) 45vw, 480px" />
-            </div>
-          )}
+          {project.images.length > 0 && <ProjectImages images={project.images} preview />}
           <div className="caption">
             <Heading>
               <Link href={`/projects/${project.slug}`}>

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ProjectImages } from "@/components/ProjectImages";
 import { ready, Tags } from "@/components/Projects";
 // One project's write-up: "/projects/<slug>"
 //
@@ -82,18 +82,7 @@ export default async function ProjectPage({
       {ready(project.learned) && (
         <section><h2>What I learned</h2><p>{project.learned}</p></section>
       )}
-      {project.images.length > 0 && (
-        <section>
-          <h2>Screenshots</h2>
-          {project.images.map(image => (
-            <a className="shot" key={image.src} href={image.src}>
-              <Image fill className="object-contain" src={image.src} alt={image.alt}
-                sizes="(max-width: 768px) 90vw, 744px" />
-              <span className="sr-only">Open full image</span>
-            </a>
-          ))}
-        </section>
-      )}
+      {project.images.length > 0 && <ProjectImages images={project.images} />}
     </article>
   );
 }
