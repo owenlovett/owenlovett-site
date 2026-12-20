@@ -4,6 +4,9 @@ import { Contacts, Grid } from "@/components/Projects";
 import Link from "next/link";
 import { site } from "@/data/site";
 import { getFeaturedProjects } from "@/lib/projects";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata({ path: "/" });
 
 export default function HomePage() {
   const featured = getFeaturedProjects();

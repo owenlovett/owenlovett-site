@@ -10,6 +10,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllProjects, getProjectBySlug } from "@/lib/projects";
+import { pageMetadata, projectDescription } from "@/lib/metadata";
 
 // Tells Next.js which slugs exist, so every project page is pre-rendered to
 // static HTML at build time.
@@ -20,17 +21,19 @@ export function generateStaticParams() {
 // Any slug not returned above gets a 404 instead of being rendered on demand.
 export const dynamicParams = false;
 
-// Per-project <title> and description.
+// Per-project <title>, description and social preview tags. The description
+// falls back to the title while the tagline is still a TODO placeholder.
 export async function generateMetadata({
   params,
 }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
   if (!project) return {};
-  return {
+  return pageMetadata({
     title: project.title,
-    description: project.tagline,
-  };
+    description: projectDescription(project),
+    path: `/projects/${project.slug}`,
+  });
 }
 
 export default async function ProjectPage({

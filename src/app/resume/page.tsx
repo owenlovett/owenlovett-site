@@ -3,15 +3,16 @@
 // The PDF file lives at public/resume.pdf. Next.js serves the public/ folder
 // at the site root, so its URL is /resume.pdf (NOT /public/resume.pdf).
 
-import type { Metadata } from "next";
 import { site } from "@/data/site";
+import { pageMetadata } from "@/lib/metadata";
 
 const RESUME_URL = "/resume.pdf";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Resume",
-  description: `Resume of ${site.name}.`,
-};
+  description: `Resume of ${site.name}. View online or download the PDF.`,
+  path: "/resume",
+});
 
 export default function ResumePage() {
   return (

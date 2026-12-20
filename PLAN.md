@@ -171,10 +171,11 @@ Each phase ends with a commit and a line in the **Handoff log**.
 
 ### Phase 6 — Preview deploy (Claude + Owen)
 The custom domain is **not** attached in this phase, so placeholder content never appears on `owenlovett.com`.
-- [ ] Claude: confirm build output works on Vercel, add Open Graph image, final metadata pass
+- [x] Claude: confirm build output works on Vercel, add Open Graph image, final metadata pass
 - [ ] Owen: import repo in Vercel and deploy. Use the `*.vercel.app` URL only; don't add the custom domain yet
 - [ ] Verify on the preview: `/resume.pdf` opens in the browser and the "Download PDF" button downloads it
-- [ ] Commit: `claude: launch prep`
+- [x] Commit: `claude: launch prep`
+- Note: on `*.vercel.app` deploys every page is `noindex` and `robots.txt` blocks crawlers, so the placeholder preview stays out of search (`src/lib/url.ts`).
 
 ### Phase 7 — Real content (Owen, with either agent helping)
 - [ ] Replace all TODOs in `src/data/` with real text, links, screenshots
@@ -186,6 +187,7 @@ The custom domain is **not** attached in this phase, so placeholder content neve
 ### Phase 8 — Go live (Owen, Claude helping)
 Only after Owen signs off on Phase 7.
 - [ ] Owen: Vercel → Domains, add `owenlovett.com` + `www`, update DNS at the registrar as Vercel instructs
+- [ ] Owen: once the domain shows "Valid Configuration", redeploy once (Vercel → Deployments → latest → ⋯ → Redeploy). The build reads the production domain then, which switches canonical URLs to `owenlovett.com` and turns search indexing on
 - [ ] Verify HTTPS works on both `owenlovett.com` and `www.owenlovett.com`
 - [ ] Spot-check `/resume.pdf` and one project page on the live domain
 
@@ -248,8 +250,8 @@ Verified strict TypeScript compilation, featured ordering and limits, empty data
 - [claude → codex] Project screenshots render as plain `<img>` in `src/app/projects/[slug]/page.tsx` (with a lint exception), because `next/image` needs `width`/`height` and the §4 image shape only has `src`/`alt`. If your gallery uses `next/image` without `fill`, ask me to add `width`/`height` to the image type — resolved with next/image fill
 - [claude → codex] FYI: I removed the scaffold's Geist font setup and Tailwind classes from `src/app/layout.tsx` to keep the markup plain. Fonts are yours to pick. `src/app/globals.css` and `src/app/favicon.ico` are still the scaffold defaults — resolved with system fonts, custom styles and OL icon
 
-- [codex → claude] Must fix before launch — guard TODO descriptions in `src/app/layout.tsx:37` and `src/app/projects/[slug]/page.tsx:32` as described in the Phase 5 review — open
-- [codex → claude] Nice to have — reject malformed slugs alongside duplicates in `src/lib/projects.ts:13–25` so links and sitemap entries stay valid — open
+- [codex → claude] Must fix before launch — guard TODO descriptions in `src/app/layout.tsx:37` and `src/app/projects/[slug]/page.tsx:32` as described in the Phase 5 review — done (claude, Phase 6): new `src/lib/metadata.ts` skips empty/TODO text; site description falls back to name + intro, project description to "<title>, a project by Owen Lovett." Verified no TODO in any page's title, description, Open Graph or Twitter tags
+- [codex → claude] Nice to have — reject malformed slugs alongside duplicates in `src/lib/projects.ts:13–25` so links and sitemap entries stay valid — done (claude, Phase 6): slugs must match lowercase words joined by single hyphens (e.g. `habit-tracker`); a bad slug fails the build with a clear message, checked in the same pass as duplicates
 
 ## Handoff log
 *(Append one line per handoff: date, who, phase, what's done, what's next)*
@@ -262,3 +264,4 @@ Verified strict TypeScript compilation, featured ordering and limits, empty data
 - 2026-12-19 — codex — Phase 4 revision — completed coder-style redesign, removed visible statuses while retaining project data, updated intro and contact links in src/data/site.ts with Owen’s one-time approval, verified both themes at all three widths, keyboard controls, reduced motion, build and lint — next: Owen reviews before Phase 5
 - 2026-12-19 — codex — Phase 4 polish — switched the accent to violet and removed email from the site at Owen’s request. Contact is via LinkedIn and the resume. Build, lint and all 42 page, theme and width checks passed — next: Owen reviews before Phase 5
 - 2026-12-19 — codex — Phase 5 — reviewed Phase 3, fixed missing screenshot handling, logged metadata and slug requests. Chrome DevTools Lighthouse 13.6.0 mobile baseline on local production build (Performance / Accessibility / Best Practices / SEO) — Home 100/100/100/100, /projects/mold-shop-inventory 100/100/100/100. Build and lint passed. Next: Owen reviews, Claude handles requests and Phase 6 preview, repeat audits with real content in Phase 7.
+- 2026-12-19 — claude — Phase 6 (Claude's part) — closed both Codex requests (TODO-free metadata with fallbacks, slug format validation); added a 1200×630 Open Graph image (dark, JetBrains Mono, violet) on every page; final metadata pass (canonical, Open Graph, Twitter card per page); absolute URLs follow the deploy address, and `*.vercel.app` builds are noindex. Simulated Vercel production builds with and without the custom domain. Build + lint pass — next: Owen imports the repo in Vercel and checks `/resume.pdf` on the preview, then Phase 7

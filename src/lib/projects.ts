@@ -7,12 +7,22 @@ import { projects, type Project } from "@/data/projects";
 // How many featured projects the home page shows.
 const HOME_FEATURED_LIMIT = 3;
 
-// Fail fast on duplicate slugs. This runs when the module is first imported,
-// which happens during `npm run build`, so a duplicate breaks the build
-// instead of shipping two cards that point at one page.
-function assertUniqueSlugs(list: Project[]): void {
+// A valid slug is lowercase letters and digits in words joined by single
+// hyphens: "habit-tracker", "app-2". Rejects "", "Habit", "a/b", "one#two",
+// "-x", "x-" and "a--b", which can't safely be one URL segment.
+const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+// Fail fast on bad or duplicate slugs. This runs when the module is first
+// imported, which happens during `npm run build`, so a bad slug breaks the
+// build instead of shipping a broken link or two cards that point at one page.
+function assertValidSlugs(list: Project[]): void {
   const seen = new Set<string>();
   for (const project of list) {
+    if (!SLUG_PATTERN.test(project.slug)) {
+      throw new Error(
+        `Invalid project slug "${project.slug}" in src/data/projects.ts. Use lowercase letters, digits and single hyphens, e.g. "habit-tracker".`,
+      );
+    }
     if (seen.has(project.slug)) {
       throw new Error(
         `Duplicate project slug "${project.slug}" in src/data/projects.ts. Every slug must be unique.`,
@@ -22,7 +32,7 @@ function assertUniqueSlugs(list: Project[]): void {
   }
 }
 
-assertUniqueSlugs(projects);
+assertValidSlugs(projects);
 
 /** All projects: featured first, then the rest, each group in file order. */
 export function getAllProjects(): Project[] {

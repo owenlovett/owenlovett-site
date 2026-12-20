@@ -4,6 +4,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/data/site";
+import { pageMetadata } from "@/lib/metadata";
+import { siteUrl } from "@/lib/url";
 import { Navigation } from "@/components/Navigation";
 import { Contacts } from "@/components/Projects";
 import localFont from "next/font/local";
@@ -25,20 +27,21 @@ const initTheme = `
   } catch {}
 `;
 
-// Default metadata for every page. Pages can override `title` and
-// `description`; the template turns "Projects" into "Projects | Owen Lovett".
+// Default metadata for every page. Each page also exports its own via
+// pageMetadata() in src/lib/metadata.ts; these defaults cover anything that
+// doesn't (e.g. the 404 page). The template turns "Projects" into
+// "Projects | Owen Lovett".
 export const metadata: Metadata = {
-  // Base for turning relative URLs (e.g. Open Graph images) into absolute ones.
-  metadataBase: new URL(site.url),
+  // Base for turning relative URLs (canonical links, the Open Graph image)
+  // into absolute ones. siteUrl is the address this build is served from.
+  metadataBase: new URL(siteUrl),
+  ...pageMetadata({ path: "/" }),
   title: {
     default: site.name,
     template: `%s | ${site.name}`,
   },
-  description: site.description,
-  openGraph: {
-    siteName: site.name,
-    type: "website",
-  },
+  // Inherited by pages that don't set their own canonical (the 404 page).
+  alternates: undefined,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

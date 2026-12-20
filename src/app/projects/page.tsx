@@ -1,13 +1,15 @@
 // Projects list: "/projects"
 
-import type { Metadata } from "next";
 import { Grid } from "@/components/Projects";
+import { site } from "@/data/site";
+import { pageMetadata } from "@/lib/metadata";
 import { getAllProjects } from "@/lib/projects";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Projects",
-  description: "Projects by Owen Lovett.",
-};
+  description: `Projects by ${site.name}.`,
+  path: "/projects",
+});
 
 export default function ProjectsPage() {
   const projects = getAllProjects();

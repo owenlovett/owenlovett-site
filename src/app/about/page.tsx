@@ -2,13 +2,14 @@ import Link from "next/link";
 import { ready } from "@/components/Projects";
 // About page: "/about"
 
-import type { Metadata } from "next";
 import { site } from "@/data/site";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "About",
-  description: `About ${site.name}.`,
-};
+  description: `About ${site.name}: education, work and what I'm looking for.`,
+  path: "/about",
+});
 
 export default function AboutPage() {
   const { about } = site;
